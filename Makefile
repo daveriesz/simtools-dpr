@@ -2,6 +2,7 @@
 
 CFLAGS=-O2 -Wall -Wshadow -Wextra -pedantic -Woverflow -Wstrict-overflow -Wno-unused-result
 BIN=/usr/local/bin
+MAN=/usr/local/man
 INSTALL=install
 CC=gcc
 
@@ -11,4 +12,4 @@ SUBDIRS=config11 converters crossassemblers extracters
 
 # Omitted: putr: has no sources.
 all clean install uninstall:
-	@$(foreach subdir,$(SUBDIRS),$(MAKE) -C $(subdir) $@ CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)";)
+	@$(foreach subdir,$(SUBDIRS),$(MAKE) -C $(subdir) $@ CFLAGS="$(CFLAGS)" BIN="$(BIN)" MAN="$(MAN)" INSTALL="$(INSTALL)" CC="$(CC)";)
