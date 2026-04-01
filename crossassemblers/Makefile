@@ -10,12 +10,5 @@ SUBDIRS=hpasm macro1 macro11 macro7 macro8x
 .PHONY: all clean install uninstall
 
 # Omitted: macro11: needs more complicated Makefiles.
-all:
-	for subdir in $(SUBDIRS); do \
-		$(MAKE) -C $$subdir CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)"; \
-	done
-
-clean install uninstall:
-	for subdir in $(SUBDIRS); do \
-		$(MAKE) -C $$subdir CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)" $@; \
-	done
+all clean install uninstall:
+	@$(foreach subdir,$(SUBDIRS),$(MAKE) -C $(subdir) $@ CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)";)

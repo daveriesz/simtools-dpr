@@ -25,6 +25,8 @@ RELEASEFILES+=$(MAN)/$(MANPAGE_DOSMT)
 RELEASEFILES+=$(MAN)/$(MANPAGE_OS8)
 RELEASEFILES+=./fsio.txt ./fsioSimh.txt
 
+all: $(EXECUTABLE)
+
 $(EXECUTABLE): $(SOURCES) $(INCLUDES) Makefile
 	$(CC) $(CFLAGS) $(DEFINES) -o $(EXECUTABLE) $(SOURCES) $(LIBS)
 
@@ -34,13 +36,13 @@ clean:
 	rm -f $(EXECUTABLE)
 
 install: $(EXECUTABLE) $(MANPAGE) $(MANPAGE_DOS) $(MANPAGE_RT)
-	$(INSTALL) -p -m u=rx,g=rx,o=rx $(EXECUTABLE) $(BIN)
+	$(INSTALL) -p -m u=rwx,g=rx,o=rx $(EXECUTABLE) -D -t $(BIN)
 	mkdir -p $(MAN)
-	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE) $(MAN)
-	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE_DOS) $(MAN)
-	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE_RT) $(MAN)
-	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE_DOSMT) $(MAN)
-	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE_OS8) $(MAN)
+	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE) -D -t $(MAN)
+	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE_DOS) -D -t $(MAN)
+	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE_RT) -D -t $(MAN)
+	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE_DOSMT) -D -t $(MAN)
+	$(INSTALL) -p -m u=r,g=r,o=r $(MANPAGE_OS8) -D -t $(MAN)
 
 uninstall:
 	rm -f $(BIN)/$(EXECUTABLE)

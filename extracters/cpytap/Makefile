@@ -1,3 +1,7 @@
+all: $(TOOL)
+
+$(TOOL): $(TOOL).c
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $(TOOL) $(TOOL).c $(LDLIBS)
 # all of these can be over-ridden on the "make" command line if don't suit
 # your environment
 TOOL=cpytap
@@ -15,7 +19,7 @@ clean:
 	rm -f $(TOOL)
 
 install: $(TOOL)
-	$(INSTALL) -p -m u=rx,g=rx,o=rx $(TOOL) $(BIN)
+	$(INSTALL) -p -m u=rwx,g=rx,o=rx $(TOOL) -D -t $(BIN)
 
 uninstall:
 	rm -f $(BIN)/$(TOOL)

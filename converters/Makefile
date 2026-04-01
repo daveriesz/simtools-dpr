@@ -11,12 +11,5 @@ SUBDIRS=asc cosy decsys dtos8cvt fsio gt7cvt hpconvert indent littcvt m8376 \
 
 .PHONY: all clean install uninstall
 
-all:
-	for subdir in $(SUBDIRS); do \
-		$(MAKE) -C $$subdir CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)"; \
-	done
-
-clean install uninstall:
-	for subdir in $(SUBDIRS); do \
-		$(MAKE) -C $$subdir CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)" $@; \
-	done
+all clean install uninstall:
+	@$(foreach subdir,$(SUBDIRS),$(MAKE) -C $(subdir) $@ CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)";)

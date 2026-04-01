@@ -85,3 +85,9 @@ endif
 	    $(CC) -MM $(CPPFLAGS) $< > $@.$$$$; \
 	    sed 's,\($*\)\.o[ :]*,\1.o \1.d : ,g' < $@.$$$$ > $*.d; \
 	    rm -f $@.$$$$
+
+install: macro11 dumpobj
+	$(INSTALL) -p -m u=rwx,g=rx,o=rx macro11 dumpobj -D -t $(BIN)
+uninstall:
+	$(RM) -f $(BIN)/macro11
+	$(RM) -f $(BIN)/dumpobj

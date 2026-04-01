@@ -6,6 +6,8 @@ BIN=/usr/local/bin
 INSTALL=install
 CC=gcc
 
+all: $(TOOL)
+
 $(TOOL): $(TOOL).c tapeio.c tapeio.h tap.h defs.h
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(LDFLAGS) -o $(TOOL) $(TOOL).c tapeio.c $(LDLIBS)
 
@@ -15,7 +17,7 @@ clean:
 	rm -f $(TOOL)
 
 install: $(TOOL)
-	$(INSTALL) -p -m u=rx,g=rx,o=rx $(TOOL) $(BIN)
+	$(INSTALL) -p -m u=rwx,g=rx,o=rx $(TOOL) -D -t $(BIN)
 
 uninstall:
 	rm -f $(BIN)/$(TOOL)

@@ -5,17 +5,11 @@ BIN=/usr/local/bin
 INSTALL=install
 CC=gcc
 
-SUBDIRS=backup ckabstape cpytap dbtap mmdir mtdump ods2 rawcopy rawtap rstsflx sdsdump tpdump
+#SUBDIRS=backup ckabstape cpytap dbtap mmdir mtdump ods2 rawcopy rawtap rstsflx sdsdump tpdump
+SUBDIRS=backup ckabstape cpytap dbtap mmdir mtdump      rawcopy rawtap         sdsdump tpdump
 
 .PHONY: all clean install uninstall
 
 # Omitted: backup, ods2: need more complicated Makefiles.
-all:
-	for subdir in $(SUBDIRS); do \
-		$(MAKE) -C $$subdir CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)"; \
-	done
-
-clean install uninstall:
-	for subdir in $(SUBDIRS); do \
-		$(MAKE) -C $$subdir CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)" $@; \
-	done
+all clean install uninstall:
+	@$(foreach subdir,$(SUBDIRS),$(MAKE) -C $(subdir) $@ CFLAGS="$(CFLAGS)" BIN="$(BIN)" INSTALL="$(INSTALL)" CC="$(CC)";)
